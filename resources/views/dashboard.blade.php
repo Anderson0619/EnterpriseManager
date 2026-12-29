@@ -1,21 +1,35 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $company }}</title>
-</head>
-<body>
 
-    <h1>{{ $company }}</h1>
+@extends('layouts.app')
 
-    <h2>Panel de administración</h2>
+@section('title', 'Dashboard | Enterprise Manager')
 
-    <p>Total de empleados: {{ $totalEmployees }}</p>
+@section('header', 'Dashboard')
 
-    <p>Departamentos: {{ $totalDepartments }}</p>
+@section('content')
 
-    <p>Empleados activos: {{ $activeEmployees }}</p>
+    <h1 class="page-title">Dashboard</h1>
 
-</body>
-</html>
+    <p class="page-description">
+        Bienvenido al panel de administración empresarial.
+    </p>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total de empleados</h3>
+            <div class="stat-value">{{ $totalEmployees }}</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Departamentos</h3>
+            <div class="stat-value">{{ $totalDepartments }}</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Empleados activos</h3>
+            <div class="stat-value">{{ $activeEmployees }}</div>
+        </div>
+
+    </div>
+
+@endsection

@@ -1,53 +1,103 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Empleados | Enterprise Manager</title>
-</head>
-<body>
 
-    <h1 style="color: green; text-align: center">Gestión de empleados</h1>
+@extends('layouts.app')
 
-    <a href="{{ route('employees.create') }}">
-        Nuevo empleado
-    </a>
+@section('title', 'Empleados | Enterprise Manager')
+@section('header', 'Gestión de empleados')
 
-    <h2>Listado de empleados</h2>
+@section('content')
 
-    <p>Total de empleados: {{ $employees->count() }}</p>
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Empleados</h1>
+            <p class="page-description">
+                Administra la información de los colaboradores de la empresa.
+            </p>
+        </div>
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Apellido</th>
-                <th>Correo</th>
-                <th>Cargo</th>
-                <th>Estado</th>
-            </tr>
-        </thead>
+        <a href="{{ route('employees.create') }}" class="btn btn-primary">
+            + Nuevo empleado
+        </a>
+    </div>
 
-        <tbody>
-            @forelse ($employees as $employee)
+    @if(session('success'))
+        <div class="alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <div class="table-container">
+
+        <table>
+            <thead>
                 <tr>
-                    <td>{{ $employee->id }}</td>
-                    <td>{{ $employee->first_name }}</td>
-                    <td>{{ $employee->last_name }}</td>
-                    <td>{{ $employee->email }}</td>
-                    <td>{{ $employee->position }}</td>
-                    <td>
-                        {{ $employee->is_active ? 'Activo' : 'Inactivo' }}
-                    </td>
+                    <th>ID</th>
+                    <th>Empleado</th>
+                    <th>Correo electrónico</th>
+                    <th>Cargo</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
                 </tr>
-            @empty
-                <tr>
-                    <td colspan="6">No existen empleados registrados.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+            </thead>
 
-</body>
-</html>
+            <tbody>
+                @forelse($employees as $employee)
+                    <tr>
+                        <td>{{ $employee->id }}</td>
+
+                        <td>
+                            <strong>
+                                {{ $employee->first_name }}
+                                {{ $employee->last_name }}
+                            </strong>
+                        </td>
+
+                        <td>{{ $employee->email }}</td>
+
+                        <td>{{ $employee->position }}</td>
+
+                        <td>
+                            @if($employee->is_active)
+                                <span class="status-badge status-active">
+                                    Activo
+                                </span>
+                            @else
+                                <span class="status-badge status-inactive">
+                                    Inactivo
+                                </span>
+                            @endif
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+                                <a href="{{ route('employees.edit', $employee) }}"
+                                   class="btn btn-edit">
+                                    Editar
+                                </a>
+
+                                <form action="{{ route('employees.destroy', $employee) }}"
+                                      method="POST"
+                                      onsubmit="return confirm('¿Deseas eliminar este empleado?')">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn btn-danger">
+                                        Eliminar
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                @empty
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            No hay empleados registrados.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+
+    </div>
+
+@endsection

@@ -1,91 +1,110 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuevo empleado | Enterprise Manager</title>
-</head>
-<body>
+@extends('layouts.app')
 
-    <h1>Registrar empleado</h1>
+@section('title', 'Nuevo empleado | Enterprise Manager')
+@section('header', 'Registrar empleado')
 
-    @if ($errors->any())
-    <div>
-        <strong>Hay errores en el formulario:</strong>
+@section('content')
 
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Nuevo empleado</h1>
+            <p class="page-description">
+                Registra un nuevo colaborador en el sistema.
+            </p>
+        </div>
     </div>
-    @endif
 
-    @if (session('success'))
-        <p>{{ session('success') }}</p>
-    @endif 
+    <div class="form-container">
 
-    <form action="{{ route('employees.store') }}" method="POST">
-    @csrf
+        <form action="{{ route('employees.store') }}" method="POST">
+            @csrf
 
-        <div>
-            <label for="first_name">Nombre:</label>
-            <input type="text" id="first_name" name="first_name">
-        </div>
+            <div class="form-grid">
 
-        <br>
+                <div class="form-group">
+                    <label for="first_name">Nombre</label>
+                    <input type="text" id="first_name" name="first_name"
+                           value="{{ old('first_name') }}" required>
+                    @error('first_name')
+                        <span class="validation-error">{{ $message }}</span>
+                    @enderror
+                </div>
 
-        <div>
-            <label for="last_name">Apellido:</label>
-            <input type="text" id="last_name" name="last_name">
-        </div>
+                <div class="form-group">
+                    <label for="last_name">Apellido</label>
+                    <input type="text" id="last_name" name="last_name"
+                           value="{{ old('last_name') }}" required>
+                    @error('last_name')
+                        <span class="validation-error">{{ $message }}</span>
+                    @enderror
+                </div>
 
-        <br>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email"
+                           value="{{ old('email') }}" required>
+                    @error('email')
+                        <span class="validation-error">{{ $message }}</span>
+                    @enderror
+                </div>
 
-        <div>
-            <label for="email">Correo electrónico:</label>
-            <input type="email" id="email" name="email">
-        </div>
+                <div class="form-group">
+                    <label for="phone">Teléfono</label>
+                    <input type="text" id="phone" name="phone"
+                           value="{{ old('phone') }}">
+                    @error('phone')
+                        <span class="validation-error">{{ $message }}</span>
+                    @enderror
+                </div>
 
-        <br>
+                <div class="form-group">
+                    <label for="position">Cargo</label>
+                    <input type="text" id="position" name="position"
+                           value="{{ old('position') }}" required>
+                    @error('position')
+                        <span class="validation-error">{{ $message }}</span>
+                    @enderror
+                </div>
 
-        <div>
-            <label for="phone">Teléfono:</label>
-            <input type="text" id="phone" name="phone">
-        </div>
+                <div class="form-group">
+                    <label for="hire_date">Fecha de contratación</label>
+                    <input type="date" id="hire_date" name="hire_date"
+                           value="{{ old('hire_date') }}">
+                    @error('hire_date')
+                        <span class="validation-error">{{ $message }}</span>
+                    @enderror
+                </div>
 
-        <br>
+                <div class="form-group">
+                    <label for="is_active">Estado</label>
+                    <select id="is_active" name="is_active" required>
+                        <option value="1" {{ old('is_active', '1') == '1' ? 'selected' : '' }}>
+                            Activo
+                        </option>
+                        <option value="0" {{ old('is_active') == '0' ? 'selected' : '' }}>
+                            Inactivo
+                        </option>
+                    </select>
+                    @error('is_active')
+                        <span class="validation-error">{{ $message }}</span>
+                    @enderror
+                </div>
 
-        <div>
-            <label for="position">Cargo:</label>
-            <input type="text" id="position" name="position">
-        </div>
+            </div>
 
-        <br>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    Guardar empleado
+                </button>
 
-        <div>
-            <label for="hire_date">Fecha de contratación:</label>
-            <input type="date" id="hire_date" name="hire_date">
-        </div>
+                <a href="{{ route('employees.index') }}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </div>
 
-        <br>
+        </form>
 
-        <div>
-            <label for="is_active">Estado:</label>
-            <select id="is_active" name="is_active">
-                <option value="1">Activo</option>
-                <option value="0">Inactivo</option>
-            </select>
-        </div>
+    </div>
 
-        <br>
-
-        <button type="submit">Guardar empleado</button>
-
-        <a href="/employees">Volver al listado</a>
-
-    </form>
-
-</body>
-</html>
+@endsection

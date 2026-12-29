@@ -9,14 +9,47 @@ use App\Models\Department;
 class EmployeeController extends Controller
 {
     // Mostrar todos los empleados.
-    public function index()
-    {
-        $employees = Employee::with('department')
-            ->orderBy('id', 'desc')
-            ->get();
 
-        return view('employees.index', compact('employees'));
+    public function index(Request $request)
+    {
+        $query = Employee::with('department');
+
+        // Búsqueda por nombre, apellido o correo.
+        if ($request->filled('search')) {
+            $search = $request->search;
+
+            $query->where(function ($q) use ($search) {
+                $q->where('first_name', 'LIKE', "%{$search}%")
+                    ->orWhere('last_name', 'LIKE', "%{$search}%")
+                    ->orWhere('email', 'LIKE', "%{$search}%");
+            });
+        }
+
+        // Filtrar por estado.
+        if ($request->filled('status')) {
+            $query->where('is_active', $request->status);
+        }
+
+        // Filtrar por departamento.
+        if ($request->filled('department_id')) {
+            $query->where('department_id', $request->department_id);
+        }
+
+        // Obtener empleados paginados.
+        $employees = $query
+            ->orderBy('id', 'desc')
+            ->paginate(10)
+            ->withQueryString();
+
+        // Departamentos disponibles para el filtro.
+        $departments = Department::orderBy('name')->get();
+
+        return view('employees.index', compact(
+            'employees',
+            'departments'
+        ));
     }
+
 
     // Mostrar formulario de creación.
     public function create()

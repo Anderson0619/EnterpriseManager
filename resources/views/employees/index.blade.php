@@ -24,6 +24,58 @@
         </div>
     @endif
 
+
+    <form action="{{ route('employees.index') }}" method="GET" class="filters-form">
+
+        <div class="form-group">
+            <label for="search">Buscar empleado</label>
+
+            <input type="text" name="search" id="search" placeholder="Nombre, apellido o correo..."
+                value="{{ request('search') }}">
+        </div>
+
+        <div class="form-group">
+            <label for="status">Estado</label>
+
+            <select name="status" id="status">
+                <option value="">Todos</option>
+                <option value="1" {{ request('status') === '1' ? 'selected' : '' }}>
+                    Activos
+                </option>
+                <option value="0" {{ request('status') === '0' ? 'selected' : '' }}>
+                    Inactivos
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="department_id">Departamento</label>
+
+            <select name="department_id" id="department_id">
+                <option value="">Todos</option>
+
+                @foreach ($departments as $department)
+                    <option value="{{ $department->id }}"
+                        {{ request('department_id') == $department->id ? 'selected' : '' }}>
+                        {{ $department->name }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                Buscar
+            </button>
+
+            <a href="{{ route('employees.index') }}" class="btn btn-secondary">
+                Limpiar
+            </a>
+        </div>
+
+    </form>
+
+
     <div class="table-container">
 
         <table>
@@ -98,6 +150,10 @@
                 @endforelse
             </tbody>
         </table>
+
+        <div class="pagination">
+            {{ $employees->links() }}
+        </div>
 
     </div>
 

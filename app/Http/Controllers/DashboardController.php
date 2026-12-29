@@ -2,19 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Employee;
+use App\Models\Department;
 
 class DashboardController extends Controller
 {
-   public function index()
+    public function index()
     {
-        $data = [
-            'company' => 'Enterprise Manager',
-            'totalEmployees' => 25,
-            'totalDepartments' => 5,
-            'activeEmployees' => 22,
-        ];
+        // Total de empleados registrados.
+        $totalEmployees = Employee::count();
 
-        return view('dashboard', $data);
+        // Total de departamentos registrados.
+        $totalDepartments = Department::count();
+
+        // Total de empleados activos.
+        $activeEmployees = Employee::where('is_active', true)->count();
+
+        return view('dashboard', compact(
+            'totalEmployees',
+            'totalDepartments',
+            'activeEmployees'
+        ));
     }
 }

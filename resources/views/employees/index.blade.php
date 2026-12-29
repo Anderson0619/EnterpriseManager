@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Empleados | Enterprise Manager')
@@ -19,7 +18,7 @@
         </a>
     </div>
 
-    @if(session('success'))
+    @if (session('success'))
         <div class="alert-success">
             {{ session('success') }}
         </div>
@@ -34,6 +33,7 @@
                     <th>Empleado</th>
                     <th>Correo electrónico</th>
                     <th>Cargo</th>
+                    <th>Departamento</th>
                     <th>Estado</th>
                     <th>Acciones</th>
                 </tr>
@@ -54,9 +54,12 @@
                         <td>{{ $employee->email }}</td>
 
                         <td>{{ $employee->position }}</td>
+                        <td>
+                            {{ $employee->department?->name ?? 'Sin departamento' }}
+                        </td>
 
                         <td>
-                            @if($employee->is_active)
+                            @if ($employee->is_active)
                                 <span class="status-badge status-active">
                                     Activo
                                 </span>
@@ -69,14 +72,12 @@
 
                         <td>
                             <div class="action-buttons">
-                                <a href="{{ route('employees.edit', $employee) }}"
-                                   class="btn btn-edit">
+                                <a href="{{ route('employees.edit', $employee) }}" class="btn btn-edit">
                                     Editar
                                 </a>
 
-                                <form action="{{ route('employees.destroy', $employee) }}"
-                                      method="POST"
-                                      onsubmit="return confirm('¿Deseas eliminar este empleado?')">
+                                <form action="{{ route('employees.destroy', $employee) }}" method="POST"
+                                    onsubmit="return confirm('¿Deseas eliminar este empleado?')">
                                     @csrf
                                     @method('DELETE')
 
